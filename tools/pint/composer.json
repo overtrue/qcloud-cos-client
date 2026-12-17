@@ -1,0 +1,10 @@
+{
+  "name": "overtrue/qcloud-cos-client-dev-tools",
+  "description": "Isolated development formatter for qcloud-cos-client",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "laravel/pint": "^1.30.7"
+  }
+}

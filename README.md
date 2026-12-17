@@ -305,6 +305,8 @@ Many thanks to Jetbrains for kindly providing a license for me to work on this a
 
 ## Contributing
 
+Run `composer install` and `composer test` on the PHP version under test. The formatter is isolated from the library and PHPUnit dependencies: on PHP 8.3 or newer, run `composer install-tools`, then `composer check-style` (or `composer fix-style`). This keeps formatting tools from raising the library's supported PHP minimum. Local Git hooks that run style checks require the same formatter setup and PHP version.
+
 You can contribute in one of three ways:
 
 1. File bug reports using the [issue tracker](https://github.com/vendor/package/issues).

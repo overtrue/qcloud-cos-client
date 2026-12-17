@@ -10,3 +10,5 @@ composer.lock
 .php-cs-fixer.cache
 .phpunit.result.cache
 index.php
+
+/tools/pint/vendor/

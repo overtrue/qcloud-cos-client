@@ -20,11 +20,9 @@
   },
   "require-dev": {
     "brainmaestro/composer-git-hooks": "^2.8",
-    "friendsofphp/php-cs-fixer": "^3.5",
     "mockery/mockery": "^1.0",
     "phpunit/phpunit": "^9.5",
-    "monolog/monolog": "^2.5",
-    "laravel/pint": "^1.2"
+    "monolog/monolog": "^2.5"
   },
   "autoload": {
     "psr-4": {
@@ -58,8 +56,9 @@
       "cghooks update"
     ],
     "cghooks": "vendor/bin/cghooks",
-    "check-style": "vendor/bin/pint --test",
-    "fix-style": "vendor/bin/pint",
+    "install-tools": "@composer --working-dir=tools/pint install --prefer-dist --no-interaction",
+    "check-style": "@php tools/pint/vendor/bin/pint --test src tests",
+    "fix-style": "@php tools/pint/vendor/bin/pint src tests",
     "test": "vendor/bin/phpunit"
   },
   "scripts-descriptions": {
