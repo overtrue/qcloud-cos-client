@@ -22,7 +22,8 @@
     "brainmaestro/composer-git-hooks": "^3.0",
     "mockery/mockery": "^1.0",
     "phpunit/phpunit": "^9.5",
-    "monolog/monolog": "^2.5"
+    "monolog/monolog": "^2.5",
+    "symfony/console": "^5.4 || ^6.4 || ^7.4"
   },
   "autoload": {
     "psr-4": {
