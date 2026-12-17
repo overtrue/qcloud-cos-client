@@ -19,7 +19,7 @@
     "thenorthmemory/xml": "^1.0"
   },
   "require-dev": {
-    "brainmaestro/composer-git-hooks": "^2.8",
+    "brainmaestro/composer-git-hooks": "^3.0",
     "mockery/mockery": "^1.0",
     "phpunit/phpunit": "^9.5",
     "monolog/monolog": "^2.5"
