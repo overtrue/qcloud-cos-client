@@ -1,25 +1,53 @@
 name: Test
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   phpunit:
-    name: PHP-${{ matrix.php_version }}-${{ matrix.perfer }}
+    name: PHP-${{ matrix.php_version }}-${{ matrix.dependencies }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php_version:
-          - 8.0
-          - 8.1
-          - 8.2
-          - 8.3
-          - 8.4
-          - 8.5
-        perfer:
-          - stable
+        php_version: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        dependencies: [lowest, highest]
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v4
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php_version }}
+        extensions: curl, dom, json, libxml, simplexml
+        tools: composer:v2
+        coverage: none
+    - run: composer validate --strict
     - name: Install Dependencies
-      run: composer update --prefer-dist --no-interaction --no-suggest --prefer-${{ matrix.perfer }}
+      run: |
+        if [ '${{ matrix.dependencies }}' = 'lowest' ]; then
+          composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction
+        else
+          composer update --prefer-stable --prefer-dist --no-interaction
+        fi
+    - run: composer check-platform-reqs
+    - run: composer audit --no-dev
+    - run: composer audit
     - name: Run PHPUnit
-      run: ./vendor/bin/phpunit
+      run: composer test
+
+  style:
+    name: Pint (PHP 8.4)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+        extensions: mbstring, xml
+        tools: composer:v2
+        coverage: none
+    - run: composer --working-dir=tools/pint validate --strict
+    - run: composer install-tools
+    - run: composer --working-dir=tools/pint check-platform-reqs
+    - run: composer --working-dir=tools/pint audit
+    - run: composer check-style
